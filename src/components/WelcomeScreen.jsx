@@ -1,34 +1,31 @@
 import React from 'react';
 import { Icons } from './Icons';
 
-function WelcomeScreen() {
+function WelcomeScreen({ onStartNewChat }) {
   return (
-    <div className="welcome-container">
-      <div style={{ position: 'relative' }}>
-        <div style={{ position: 'absolute', top: '-15px', right: '-25px' }}>
-          <Icons.AppLogo />
-        </div>
-        <div 
-          className="welcome-logo" 
-          style={{ 
-            background: 'var(--accent-gradient)', 
-            WebkitBackgroundClip: 'text', 
-            WebkitTextFillColor: 'transparent', 
-            fontWeight: '800',
-            fontSize: '120px'
-          }}
-        >
-          Viewchat
-        </div>
+    <main className="welcome-container">
+      <div style={{ marginBottom: '12px' }}>
+        <Icons.AppLogo />
       </div>
-      <h2 className="welcome-title" style={{ fontSize: '32px', marginBottom: '15px' }}>Next-gen communication</h2>
-      <p style={{ maxWidth: '450px', lineHeight: '1.6', fontSize: '15.5px', color: 'var(--text-secondary)' }}>
-        Welcome to the future of messaging. Experience seamless, secure, and beautiful communication across all your devices and themes.
+      <div className="welcome-logo">Viewchat</div>
+      <h2 className="welcome-title">Next-gen communication</h2>
+      <p className="welcome-desc">
+        Select a conversation from the sidebar or start a new chat. Switch between Midnight, Amethyst, and Forest themes from your profile.
       </p>
-      <div style={{ marginTop: 'auto', paddingBottom: '40px', fontSize: '12px', color: 'var(--text-muted)' }}>
-        🔒 Secured by Viewchat Protocol v2.0
+      {onStartNewChat && (
+        <button
+          type="button"
+          className="send-btn"
+          style={{ width: 'auto', padding: '0 24px', fontWeight: 600, fontSize: '14.5px' }}
+          onClick={onStartNewChat}
+        >
+          Start New Chat
+        </button>
+      )}
+      <div className="welcome-footer">
+        Viewchat · Real-time Messaging &amp; Themes
       </div>
-    </div>
+    </main>
   );
 }
 
